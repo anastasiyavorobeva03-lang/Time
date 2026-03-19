@@ -489,116 +489,50 @@
         .correct { color: #2ecc71; }
         .wrong { color: #e74c3c; }
 
-        /* ========== АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ ========== */
+        /* ========== АДАПТАЦИЯ ДЛЯ МОБИЛЬНЫХ ========== */
         @media (max-width: 768px) {
-            /* Уменьшаем фоновые элементы на планшетах */
-            .moon { 
-                right: 40px; 
-                width: 60px; 
-                height: 60px; 
-            }
-            .sun { 
-                width: 70px; 
-                height: 70px; 
-            }
-            .sun.morning { 
-                left: 40px; 
-                bottom: 80px; 
-            }
-            .sun.evening { 
-                right: 40px; 
-                bottom: 80px; 
-            }
-        }
-
-        /* ========== МОБИЛЬНАЯ ВЕРСИЯ (до 480px) ========== */
-        @media (max-width: 480px) {
             body {
-                padding: 5px;
-                padding-bottom: 180px; /* Отступ снизу для рекламы */
+                padding: 10px 10px 140px 10px; /* Больше отступ снизу для рекламы */
             }
 
-            /* Уменьшаем/скрываем фоновые элементы на мобильных */
-            .moon { 
-                display: none; 
-            }
-            .sun { 
-                width: 50px; 
-                height: 50px; 
-            }
-            .sun.morning { 
-                left: 10px; 
-                bottom: 60px; 
-            }
-            .sun.day { 
-                top: 30px; 
-            }
-            .sun.evening { 
-                right: 10px; 
-                bottom: 60px; 
-            }
-            .cloud {
-                display: none;
-            }
-            .star {
-                display: none;
+            .game-container {
+                margin-bottom: 10px;
+                padding: 15px 12px;
+                width: 95%;
             }
 
-            /* Уменьшаем заголовок */
-            h1 {
-                font-size: 1.4em;
-                margin: 8px 0 12px;
-            }
-
-            /* Уменьшаем циферблат */
+            /* Циферблат остаётся 300px на мобильных */
             .clock {
-                width: 260px;
-                height: 260px;
+                width: 300px;
+                height: 300px;
                 margin: 0 auto 15px;
-                border-width: 8px;
             }
 
-            /* Корректируем позицию цифр для уменьшенного циферблата */
-            .number {
-                font-size: 20px;
-                width: 28px;
-                height: 28px;
+            /* Уменьшаем фоновые элементы на мобильных */
+            .moon {
+                width: 60px;
+                height: 60px;
+                right: 15px;
+                top: 30px;
             }
 
-            /* Уменьшаем стрелки */
-            .hour-hand {
+            .sun {
+                width: 70px;
                 height: 70px;
             }
-            .minute-hand {
-                height: 95px;
+
+            .sun.morning {
+                left: 15px;
+                bottom: 80px;
             }
 
-            /* Уменьшаем центральную точку */
-            .center-dot {
-                width: 14px;
-                height: 14px;
+            .sun.evening {
+                right: 15px;
+                bottom: 80px;
             }
 
-            /* Уменьшаем поля ввода */
-            input {
-                width: 55px;
-                padding: 8px;
-                font-size: 18px;
-            }
-
-            .colon {
-                font-size: 20px;
-            }
-
-            /* Уменьшаем кнопки */
-            button {
-                padding: 10px 20px;
-                font-size: 16px;
-            }
-
-            /* Уменьшаем текст времени суток */
-            .time-of-day {
-                font-size: 1.1em;
+            .cloud {
+                opacity: 0.4 !important; /* Менее заметные облака */
             }
 
             /* ========== РЕКЛАМА ВНИЗУ НА МОБИЛЬНЫХ ========== */
@@ -610,9 +544,11 @@
                 min-width: 100%;
                 max-width: 100%;
                 border-radius: 20px 20px 0 0;
-                padding: 12px 15px;
+                padding: 15px 15px;
                 margin: 0;
-                box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+                box-shadow: 0 -5px 25px rgba(0,0,0,0.2);
+                border: none;
+                border-top: 3px solid #667eea;
                 z-index: 100;
             }
 
@@ -621,12 +557,12 @@
             }
 
             .brand-name {
-                font-size: 1.2em;
+                font-size: 1.3em;
                 margin-bottom: 6px;
             }
 
             .promo-text {
-                font-size: 0.85em;
+                font-size: 0.9em;
                 margin-bottom: 8px;
             }
 
@@ -638,56 +574,63 @@
 
             .ozon-link,
             .wb-link {
-                font-size: 0.95em;
-                padding: 6px 12px;
+                font-size: 1em;
+                padding: 8px 15px;
                 flex: 1;
                 max-width: 140px;
             }
 
-            /* Уменьшаем сообщение */
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .time-of-day {
+                font-size: 1.1em;
+            }
+
+            input {
+                width: 55px;
+                padding: 8px;
+                font-size: 18px;
+            }
+
+            .colon {
+                font-size: 20px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 16px;
+                margin: 3px;
+            }
+
             .message {
                 font-size: 16px;
             }
-
-            /* Уменьшаем игровой контейнер */
-            .game-container {
-                padding: 12px 15px;
-                margin-bottom: 0;
-                width: 95%;
-            }
         }
 
-        /* ========== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (до 360px) ========== */
-        @media (max-width: 360px) {
+        /* Для очень маленьких экранов */
+        @media (max-width: 380px) {
             .clock {
-                width: 230px;
-                height: 230px;
+                width: 280px;
+                height: 280px;
             }
+
             .number {
-                font-size: 18px;
+                font-size: 20px;
                 width: 26px;
                 height: 26px;
             }
-            .hour-hand {
-                height: 60px;
-            }
-            .minute-hand {
-                height: 85px;
-            }
+
             input {
                 width: 50px;
+                padding: 6px;
                 font-size: 16px;
             }
-            .brand-name {
-                font-size: 1.1em;
-            }
-            .market-links {
-                flex-direction: column;
-                gap: 6px;
-            }
-            .ozon-link,
-            .wb-link {
-                max-width: 100%;
+
+            button {
+                padding: 8px 16px;
+                font-size: 15px;
             }
         }
     </style>
