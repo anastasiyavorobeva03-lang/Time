@@ -17,7 +17,7 @@
             padding: 10px;
             box-sizing: border-box;
             position: relative;
-            overflow: hidden;
+            overflow-x: hidden;
             transition: background 1.5s ease;
         }
 
@@ -242,9 +242,10 @@
             width: 90%;
             z-index: 1;
             position: relative;
+            margin-bottom: 20px;
         }
 
-        /* ========== РЕКЛАМНЫЙ БЛОК — БЕЛЫЙ ФОН ========== */
+        /* ========== РЕКЛАМНЫЙ БЛОК ========== */
         .promo-badge {
             position: fixed;
             bottom: 20px;
@@ -488,16 +489,206 @@
         .correct { color: #2ecc71; }
         .wrong { color: #e74c3c; }
 
+        /* ========== АДАПТАЦИЯ ПОД МОБИЛЬНЫЕ ========== */
+        @media (max-width: 768px) {
+            /* Уменьшаем фоновые элементы на планшетах */
+            .moon { 
+                right: 40px; 
+                width: 60px; 
+                height: 60px; 
+            }
+            .sun { 
+                width: 70px; 
+                height: 70px; 
+            }
+            .sun.morning { 
+                left: 40px; 
+                bottom: 80px; 
+            }
+            .sun.evening { 
+                right: 40px; 
+                bottom: 80px; 
+            }
+        }
+
+        /* ========== МОБИЛЬНАЯ ВЕРСИЯ (до 480px) ========== */
         @media (max-width: 480px) {
-            .moon { right: 20px; width: 60px; height: 60px; }
-            .sun { width: 70px; height: 70px; }
-            .sun.morning { left: 20px; bottom: 80px; }
-            .sun.evening { right: 20px; bottom: 80px; }
-            .promo-badge { bottom: 10px; right: 10px; min-width: 180px; padding: 12px 15px; }
-            .brand-name { font-size: 1.2em; }
-            .promo-text { font-size: 0.9em; }
-            .ozon-link, .wb-link { font-size: 1em; padding: 6px 12px; }
-            .clock { margin: 0 auto 15px; }
+            body {
+                padding: 5px;
+                padding-bottom: 180px; /* Отступ снизу для рекламы */
+            }
+
+            /* Уменьшаем/скрываем фоновые элементы на мобильных */
+            .moon { 
+                display: none; 
+            }
+            .sun { 
+                width: 50px; 
+                height: 50px; 
+            }
+            .sun.morning { 
+                left: 10px; 
+                bottom: 60px; 
+            }
+            .sun.day { 
+                top: 30px; 
+            }
+            .sun.evening { 
+                right: 10px; 
+                bottom: 60px; 
+            }
+            .cloud {
+                display: none;
+            }
+            .star {
+                display: none;
+            }
+
+            /* Уменьшаем заголовок */
+            h1 {
+                font-size: 1.4em;
+                margin: 8px 0 12px;
+            }
+
+            /* Уменьшаем циферблат */
+            .clock {
+                width: 260px;
+                height: 260px;
+                margin: 0 auto 15px;
+                border-width: 8px;
+            }
+
+            /* Корректируем позицию цифр для уменьшенного циферблата */
+            .number {
+                font-size: 20px;
+                width: 28px;
+                height: 28px;
+            }
+
+            /* Уменьшаем стрелки */
+            .hour-hand {
+                height: 70px;
+            }
+            .minute-hand {
+                height: 95px;
+            }
+
+            /* Уменьшаем центральную точку */
+            .center-dot {
+                width: 14px;
+                height: 14px;
+            }
+
+            /* Уменьшаем поля ввода */
+            input {
+                width: 55px;
+                padding: 8px;
+                font-size: 18px;
+            }
+
+            .colon {
+                font-size: 20px;
+            }
+
+            /* Уменьшаем кнопки */
+            button {
+                padding: 10px 20px;
+                font-size: 16px;
+            }
+
+            /* Уменьшаем текст времени суток */
+            .time-of-day {
+                font-size: 1.1em;
+            }
+
+            /* ========== РЕКЛАМА ВНИЗУ НА МОБИЛЬНЫХ ========== */
+            .promo-badge {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                min-width: 100%;
+                max-width: 100%;
+                border-radius: 20px 20px 0 0;
+                padding: 12px 15px;
+                margin: 0;
+                box-shadow: 0 -5px 20px rgba(0,0,0,0.2);
+                z-index: 100;
+            }
+
+            .promo-badge:hover {
+                transform: none;
+            }
+
+            .brand-name {
+                font-size: 1.2em;
+                margin-bottom: 6px;
+            }
+
+            .promo-text {
+                font-size: 0.85em;
+                margin-bottom: 8px;
+            }
+
+            .market-links {
+                flex-direction: row;
+                gap: 10px;
+                justify-content: center;
+            }
+
+            .ozon-link,
+            .wb-link {
+                font-size: 0.95em;
+                padding: 6px 12px;
+                flex: 1;
+                max-width: 140px;
+            }
+
+            /* Уменьшаем сообщение */
+            .message {
+                font-size: 16px;
+            }
+
+            /* Уменьшаем игровой контейнер */
+            .game-container {
+                padding: 12px 15px;
+                margin-bottom: 0;
+                width: 95%;
+            }
+        }
+
+        /* ========== ОЧЕНЬ МАЛЕНЬКИЕ ЭКРАНЫ (до 360px) ========== */
+        @media (max-width: 360px) {
+            .clock {
+                width: 230px;
+                height: 230px;
+            }
+            .number {
+                font-size: 18px;
+                width: 26px;
+                height: 26px;
+            }
+            .hour-hand {
+                height: 60px;
+            }
+            .minute-hand {
+                height: 85px;
+            }
+            input {
+                width: 50px;
+                font-size: 16px;
+            }
+            .brand-name {
+                font-size: 1.1em;
+            }
+            .market-links {
+                flex-direction: column;
+                gap: 6px;
+            }
+            .ozon-link,
+            .wb-link {
+                max-width: 100%;
+            }
         }
     </style>
 </head>
@@ -669,14 +860,13 @@
         }
 
         if (userH === currentHour && userM === currentMinute) {
-            messageBox.innerText = "Правильно! Молодец! 🎉";
+            messageBox.innerHTML = "Правильно! Молодец! 🎉";
             messageBox.className = 'message correct';
             checkBtn.style.display = 'none';
             nextBtn.style.display = 'inline-block';
             hoursInput.disabled = true;
             minutesInput.disabled = true;
         } else {
-            // 💖 Поддерживающее сообщение в две строки
             messageBox.innerHTML = "Будь внимательней и попробуй ещё раз!<br>У тебя обязательно получится!";
             messageBox.className = 'message wrong';
             hoursInput.style.borderColor = 'red';
